@@ -12,6 +12,7 @@ struct plFrame_encoder {
 	plFrame_encoder(size_t width, size_t height, size_t fps);
 	void start(const std::string& output_file);
     void write_frame(const std::vector<unsigned char>& pixels);
+    void start_stream(const std::string& address, std::uint16_t port);
     void finish();
 };
 #endif
