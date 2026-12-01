@@ -1,5 +1,21 @@
+# Visual Studio
 .vs/
+*.vcxproj.user
+*.suo
 *.user
+
+# Build output
+bin/
+obj/
+x64/
 Debug/
 Release/
-opengl/
+
+# Generated video and session files
+*.mp4
+*.rgba
+stream.sdp
+
+# Large external dependencies
+/client/external/ffmpeg-*/
+/external/boost/
