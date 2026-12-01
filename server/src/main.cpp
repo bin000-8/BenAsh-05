@@ -20,6 +20,7 @@
 
 int main() {
     plContext PlContext;
+    PlContext.get_GL_version();
     plFrame_buffer PlFrame_buffer(&PlContext);
     plRenderer PlRenderer(&PlContext, &PlFrame_buffer);
     plCamera PlCamera(&PlContext);
@@ -34,7 +35,8 @@ int main() {
         PlFrame_buffer.frame_buffer_height,
         30
     );
-    PlFrame_encoder.start_stream("127.0.0.1", 5000);
+    const char* client_ip = std::getenv("CLIENT_IP");
+    PlFrame_encoder.start_stream(client_ip ? client_ip : "127.0.0.1", 5000);
 
     Entity cube(pl::cube_vertices, pl::cube_indices, true, false);
     cube.mesh.rgb_vertices = pl::rgb::cube_sample_color_orange;

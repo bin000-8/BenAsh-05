@@ -1,0 +1,15 @@
+.git
+.vs
+client/
+server/.vs/
+server/x64/
+server/opengl/
+server/smgl_server/
+server/external/SDL3-3.4.8/
+server/*.mp4
+server/*.rgba
+server/*.sdp
+external/boost/doc/
+external/boost/libs/
+external/boost/tools/
+external/boost/status/

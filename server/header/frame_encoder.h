@@ -1,5 +1,8 @@
 #ifndef FRAME_ENCODER_H
 #define FRAME_ENCODER_H
+#include <cstdint>
+#include <cstddef>
+#include <cstdio>
 #include <string>
 #include <vector>
 

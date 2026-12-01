@@ -9,7 +9,7 @@ plInput_receiver::plInput_receiver(std::uint16_t port)
     : socket(
         io_context,
         boost::asio::ip::udp::endpoint(
-            boost::asio::ip::make_address("127.0.0.1"),
+            boost::asio::ip::address_v4::any(),
             port
         )
     ) {

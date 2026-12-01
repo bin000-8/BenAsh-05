@@ -22,7 +22,11 @@ void plFrame_encoder::start(const std::string& output_file) {
         "-crf 23 "
         "-pix_fmt yuv420p "
         "\"" + output_file + "\"";
-    ffmpeg = _popen(command.c_str(), "wb");
+    #ifdef _WIN32
+        ffmpeg = _popen(command.c_str(), "wb");
+    #else
+        ffmpeg = popen(command.c_str(), "w");
+    #endif
 }
 
 void plFrame_encoder::write_frame(const std::vector<unsigned char>& pixels) {
@@ -58,13 +62,20 @@ void plFrame_encoder::start_stream(const std::string& address, std::uint16_t por
         "-sdp_file stream.sdp "
         "\"rtp://" + address + ":" +
          std::to_string(port) + "?pkt_size=1200\"";
-    ffmpeg = _popen(command.c_str(), "wb");
+    #ifdef _WIN32
+        ffmpeg = _popen(command.c_str(), "wb");
+    #else
+        ffmpeg = popen(command.c_str(), "w");
+    #endif
     if (ffmpeg == nullptr) throw std::runtime_error("Failed to start FFmpeg");
 }
 
 void plFrame_encoder::finish() {
-    if (ffmpeg == nullptr) {
-        return;
-    }
+    if (ffmpeg == nullptr) return;
+#ifdef _WIN32
+    int result = _pclose(ffmpeg);
+#else
+    int result = pclose(ffmpeg);
+#endif
     ffmpeg = nullptr;
 }
