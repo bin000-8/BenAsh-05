@@ -2,7 +2,7 @@
 #define CONTEXT_H
 #include <SDL3/SDL.h>
 
-#define PL_SHOW_SERVER_WINDOW 0
+#define PL_SHOW_SERVER_WINDOW 1
 struct plCamera;
 
 struct plContext {
